@@ -1,0 +1,8 @@
+# Brazil build artifacts
+build
+
+# macOS
+.DS_Store
+
+# Personal tutor progress — never commit; this is your own study state, not shared material.
+.tutor-progress/
