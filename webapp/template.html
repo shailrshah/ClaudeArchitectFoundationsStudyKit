@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Certified Architect – Foundations · Study App</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#1a2029; --panel2:#232b36; --border:#2f3a47;
+    --fg:#e6edf3; --muted:#9aa7b4; --accent:#4c8dff; --accent2:#2b6cff;
+    --ok:#2ea043; --okbg:#12261a; --bad:#e5534b; --badbg:#2a1517; --warn:#d29922;
+    --radius:10px;
+  }
+  html[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--panel2:#eef1f4;--border:#d0d7de;--fg:#1f2328;--muted:#57606a;--okbg:#e6f4ea;--badbg:#fce8e6;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 18px 80px}
+  header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:5}
+  header h1{font-size:16px;margin:0;font-weight:650}
+  header .sp{flex:1}
+  .btn{background:var(--panel2);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer}
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  .btn.primary:hover{background:var(--accent)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.sm{padding:5px 10px;font-size:13px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0}
+  .muted{color:var(--muted)}
+  .disc{font-size:12.5px;color:var(--muted);border-left:3px solid var(--warn);padding:6px 12px;margin:12px 0;background:var(--panel)}
+  h2{font-size:20px;margin:.2em 0 .5em}
+  .modegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:620px){.modegrid{grid-template-columns:1fr}}
+  .mode{cursor:pointer;transition:border-color .15s}
+  .mode:hover{border-color:var(--accent)}
+  .mode h3{margin:0 0 6px;font-size:16px}
+  .mode p{margin:0;color:var(--muted);font-size:13px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  select,input[type=number]{background:var(--panel2);color:var(--fg);border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:14px;width:100%}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:150px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .chip{border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:13px;cursor:pointer;user-select:none;background:var(--panel2)}
+  .chip.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  .tag{display:inline-block;font-size:11.5px;color:var(--muted);border:1px solid var(--border);border-radius:5px;padding:1px 7px;margin-right:6px}
+  .progress{height:6px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+  .progress>div{height:100%;background:var(--accent);transition:width .2s}
+  .stem{font-size:16px;margin:8px 0 16px;white-space:pre-wrap}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:9px;padding:11px 13px;cursor:pointer;background:var(--panel2)}
+  .opt:hover{border-color:var(--accent)}
+  .opt .lt{font-weight:700;color:var(--muted);min-width:18px}
+  .opt.correct{background:var(--okbg);border-color:var(--ok)}
+  .opt.wrong{background:var(--badbg);border-color:var(--bad)}
+  .opt.sel{border-color:var(--accent)}
+  .opt.dis{cursor:default}
+  .fb{margin-top:14px;border-top:1px solid var(--border);padding-top:12px;font-size:14px}
+  .fb .v{font-weight:700}
+  .fb .rat{margin:8px 0 0;padding-left:0;list-style:none}
+  .fb .rat li{margin:5px 0;padding-left:20px;position:relative}
+  .fb .rat li:before{content:"•";position:absolute;left:6px;color:var(--muted)}
+  .ref{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .navbar{display:flex;gap:10px;align-items:center;margin-top:16px}
+  .navbar .sp{flex:1}
+  .timer{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+  .grid2{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+  .bar{height:14px;background:var(--panel2);border-radius:3px;overflow:hidden}
+  .bar>div{height:100%;background:var(--accent)}
+  .keyrow{border-bottom:1px solid var(--border);padding:12px 0}
+  .keyrow:last-child{border:0}
+  .ok{color:var(--ok)} .bad{color:var(--bad)}
+  code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}
+  th,td{border:1px solid var(--border);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:var(--panel2)}
+  .tabs{display:flex;gap:8px;margin:10px 0}
+  .pill{background:var(--ok);color:#fff;border-radius:6px;padding:2px 10px;font-size:13px;font-weight:700}
+  .pill.fail{background:var(--bad)}
+  .hide{display:none}
+  .jump{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .jump button{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);cursor:pointer;font-size:12px}
+  .jump button.ans{border-color:var(--accent);color:var(--fg)}
+  .jump button.cur{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Claude Certified Architect – Foundations</h1>
+  <span class="sp"></span>
+  <span id="hdrinfo" class="muted" style="font-size:13px"></span>
+  <button class="btn sm" id="themeBtn">◐</button>
+  <button class="btn sm" id="homeBtn">Home</button>
+</header>
+<div class="wrap" id="app"></div>
+
+<script>
+const BANK = __BANK_JSON__;
+const CHEATSHEET = __CHEATSHEET_JSON__;
+const CONFUSABLE = __CONFUSABLE_JSON__;
+
+const QS = BANK.questions;
+const META = BANK.meta;
+const PASS = 0.72; // 720/1000
+const DOMAIN_NAMES = {1:"Agentic Architecture",2:"Tool Design & MCP",3:"Claude Code Config",4:"Prompt Engineering",5:"Context & Reliability"};
+const MOCK_WEIGHTS = {1:16,3:12,4:12,2:11,5:9};
+const SCENARIOS = [...new Set(QS.map(q=>q.scenario))].sort();
+const LETTERS = ["A","B","C","D"];
+const app = document.getElementById("app");
+const hdrinfo = document.getElementById("hdrinfo");
+let state = null;
+
+/* ---------- utilities ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function inlineMd(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");}
+// pick at most one question per non-empty cluster
+function clusterDedup(list){const seen=new Set();const out=[];for(const q of shuffle(list)){const c=q.cluster;if(c&&seen.has(c))continue;if(c)seen.add(c);out.push(q);}return out;}
+
+/* ---------- home ---------- */
+function home(){
+  state=null; hdrinfo.textContent="";
+  app.innerHTML=`
+    <div class="disc">⚠️ Unofficial, GenAI-generated study aid — not affiliated with or endorsed by Anthropic. Calibration only; verify against Anthropic's official CCA-F material. Bank: ${QS.length} questions.</div>
+    <div class="modegrid">
+      <div class="card mode" id="mPractice"><h3>📝 Practice</h3><p>One question at a time with instant explanations. Filter by domain, scenario, difficulty.</p></div>
+      <div class="card mode" id="mMock"><h3>⏱️ Mock Exam</h3><p>Full 60-question timed simulation. No feedback until you submit, then a scored answer key.</p></div>
+      <div class="card mode" id="mRef"><h3>📚 Quick Reference</h3><p>Cheat-sheet and confusable-pairs, browsable offline.</p></div>
+      <div class="card mode" id="mStats"><h3>📈 My Progress</h3><p>Your past scores and weak areas (saved in this browser).</p></div>
+    </div>`;
+  document.getElementById("mPractice").onclick=practiceSetup;
+  document.getElementById("mMock").onclick=()=>startMock();
+  document.getElementById("mRef").onclick=reference;
+  document.getElementById("mStats").onclick=stats;
+}
+
+/* ---------- practice setup ---------- */
+function practiceSetup(){
+  const doms=[1,2,3,4,5].map(d=>`<span class="chip on" data-d="${d}">D${d} ${DOMAIN_NAMES[d]}</span>`).join("");
+  app.innerHTML=`<div class="card">
+    <h2>Practice setup</h2>
+    <label>Domains</label><div class="chips" id="domChips">${doms}</div>
+    <div class="row">
+      <div><label>Scenario</label><select id="scen"><option value="">Any</option>${SCENARIOS.map(s=>`<option>${esc(s)}</option>`).join("")}</select></div>
+      <div><label>Difficulty</label><select id="diff"><option value="">Any</option><option>easy</option><option>medium</option><option>hard</option></select></div>
+      <div><label>Questions</label><input type="number" id="count" value="10" min="1" max="100"></div>
+    </div>
+    <div class="navbar"><span class="sp"></span><button class="btn primary" id="go">Start ▶</button></div>
+    <p class="muted" id="avail" style="font-size:13px"></p>
+  </div>`;
+  const chips=[...document.querySelectorAll("#domChips .chip")];
+  chips.forEach(c=>c.onclick=()=>{c.classList.toggle("on");updateAvail();});
+  const upd=updateAvail;
+  ["scen","diff"].forEach(id=>document.getElementById(id).onchange=upd);
+  document.getElementById("count").oninput=upd;
+  document.getElementById("go").onclick=()=>{
+    const pool=filterPool();
+    if(!pool.length){alert("No questions match those filters.");return;}
+    const n=Math.min(parseInt(document.getElementById("count").value)||10, pool.length);
+    startPractice(clusterDedup(pool).slice(0,n));
+  };
+  updateAvail();
+  function filterPool(){
+    const ds=chips.filter(c=>c.classList.contains("on")).map(c=>+c.dataset.d);
+    const sc=document.getElementById("scen").value, df=document.getElementById("diff").value;
+    return QS.filter(q=>ds.includes(q.domain)&&(!sc||q.scenario===sc)&&(!df||q.difficulty===df));
+  }
+  function updateAvail(){document.getElementById("avail").textContent=`${filterPool().length} questions match (cluster-deduped per session).`;}
+}
+
+/* ---------- practice run ---------- */
+function startPractice(set){
+  state={mode:"practice",set,i:0,answers:new Array(set.length).fill(null)};
+  renderQ();
+}
+function startMock(){
+  const bydom={1:[],2:[],3:[],4:[],5:[]};
+  QS.forEach(q=>bydom[q.domain].push(q));
+  let set=[];
+  for(const d of [1,2,3,4,5]){set=set.concat(clusterDedup(bydom[d]).slice(0,MOCK_WEIGHTS[d]));}
+  set=shuffle(set);
+  state={mode:"mock",set,i:0,answers:new Array(set.length).fill(null),start:Date.now(),limit:120*60*1000};
+  tickMock();
+  renderQ();
+}
+function tickMock(){
+  if(!state||state.mode!=="mock"||state.done)return;
+  clearTimeout(state._timer);
+  const left=state.limit-(Date.now()-state.start);
+  if(left<=0){finish();return;}
+  const m=Math.floor(left/60000),s=Math.floor((left%60000)/1000);
+  const t=document.getElementById("timer");
+  if(t)t.textContent=`⏱ ${m}:${String(s).padStart(2,"0")}`;
+  state._timer=setTimeout(tickMock,1000);
+}
+function renderQ(){
+  const {set,i,mode}=state; const q=set[i]; const ans=state.answers[i];
+  const graded = mode==="practice" && ans!==null;
+  hdrinfo.textContent = mode==="mock" ? `Mock · ${state.answers.filter(a=>a!==null).length}/${set.length} answered` : `Practice · ${i+1}/${set.length}`;
+  const opts=q.options.map((o,idx)=>{
+    let cls="opt";
+    if(graded){cls+=idx===q.answer?" correct":(idx===ans?" wrong":"");cls+=" dis";}
+    else if(ans===idx)cls+=" sel";
+    return `<div class="${cls}" data-i="${idx}"><span class="lt">${LETTERS[idx]}</span><span>${inlineMd(o)}</span></div>`;
+  }).join("");
+  let fb="";
+  if(graded){
+    const ok=ans===q.answer;
+    fb=`<div class="fb"><span class="v ${ok?'ok':'bad'}">${ok?"✓ Correct":"✗ Incorrect"}</span> — correct answer: <b>${LETTERS[q.answer]}</b>
+      <p style="margin:8px 0 0">${inlineMd(q.explanation)}</p>
+      <ul class="rat">${q.distractorRationale.map((r,idx)=>idx===q.answer?"":`<li><b>${LETTERS[idx]}:</b> ${inlineMd(r)}</li>`).join("")}</ul>
+      <div class="ref">${esc(q.ref||"")}</div></div>`;
+  }
+  const progress=Math.round((mode==="mock"?state.answers.filter(a=>a!==null).length:i)/set.length*100);
+  app.innerHTML=`<div class="card">
+    <div class="progress"><div style="width:${progress}%"></div></div>
+    <div><span class="tag">${q.id}</span><span class="tag">D${q.domain} ${DOMAIN_NAMES[q.domain]}</span><span class="tag">${esc(q.scenario)}</span><span class="tag">${q.difficulty}</span></div>
+    <div class="stem">${inlineMd(q.stem)}</div>
+    <div class="opts" id="opts">${opts}</div>
+    ${fb}
+    <div class="navbar">
+      ${mode==="mock"?`<button class="btn sm" id="prev">◀ Prev</button><span id="timer" class="timer"></span>`:""}
+      <span class="sp"></span>
+      ${mode==="practice"
+        ? (graded? (i<set.length-1?`<button class="btn primary" id="next">Next ▶</button>`:`<button class="btn primary" id="finish">See results ▶</button>`) : `<span class="muted" style="font-size:13px">Pick an answer</span>`)
+        : (i<set.length-1?`<button class="btn" id="next">Next ▶</button>`:`<button class="btn primary" id="submit">Submit exam ▶</button>`)}
+    </div>
+    ${mode==="mock"?`<div class="jump" id="jump"></div>`:""}
+    <div class="navbar"><button class="btn sm" id="quit">✕ Quit</button></div>
+  </div>`;
+  if(!graded){
+    [...document.querySelectorAll("#opts .opt")].forEach(el=>el.onclick=()=>choose(+el.dataset.i));
+  }
+  const byId=id=>document.getElementById(id);
+  if(byId("next"))byId("next").onclick=()=>{state.i++;renderQ();};
+  if(byId("prev"))byId("prev").onclick=()=>{if(state.i>0){state.i--;renderQ();}};
+  if(byId("finish"))byId("finish").onclick=finish;
+  if(byId("submit"))byId("submit").onclick=()=>{if(confirm("Submit the exam? Unanswered count as incorrect."))finish();};
+  if(byId("quit"))byId("quit").onclick=()=>{if(confirm("Quit without scoring?"))home();};
+  if(mode==="mock"){renderJump();tickMock();}
+}
+function choose(idx){
+  state.answers[state.i]=idx;
+  if(state.mode==="practice")renderQ();
+  else{ // mock: record, auto-advance affordance
+    if(state.i<state.set.length-1){state.i++;renderQ();}else renderQ();
+  }
+}
+function renderJump(){
+  const j=document.getElementById("jump");if(!j)return;
+  j.innerHTML=state.set.map((q,idx)=>`<button class="${state.answers[idx]!==null?'ans':''} ${idx===state.i?'cur':''}" data-i="${idx}">${idx+1}</button>`).join("");
+  [...j.children].forEach(b=>b.onclick=()=>{state.i=+b.dataset.i;renderQ();});
+}
+
+/* ---------- results ---------- */
+function finish(){
+  state.done=true;
+  const {set,answers,mode}=state;
+  let correct=0; const perDom={}; const missed=[];
+  set.forEach((q,idx)=>{
+    const ok=answers[idx]===q.answer; if(ok)correct++;
+    perDom[q.domain]=perDom[q.domain]||{c:0,t:0}; perDom[q.domain].t++; if(ok)perDom[q.domain].c++;
+    if(!ok)missed.push({q,got:answers[idx]});
+  });
+  const pct=correct/set.length;
+  const pass=pct>=PASS;
+  saveResult({mode,score:correct,total:set.length,pct,ts:Date.now(),perDom:Object.fromEntries(Object.entries(perDom).map(([d,v])=>[d,`${v.c}/${v.t}`])),
+    weak:Object.entries(perDom).filter(([d,v])=>v.c/v.t<PASS).map(([d])=>+d)});
+  const domRows=Object.keys(DOMAIN_NAMES).filter(d=>perDom[d]).map(d=>{
+    const v=perDom[d];const p=Math.round(v.c/v.t*100);
+    return `<div>D${d} ${DOMAIN_NAMES[d]}</div><div><div class="bar"><div style="width:${p}%"></div></div><span class="muted" style="font-size:12px">${v.c}/${v.t}</span></div>`;
+  }).join("");
+  const scaled=Math.round(pct*1000);
+  let key="";
+  if(mode==="mock"||missed.length){
+    const rows=(mode==="mock"?set.map((q,idx)=>({q,got:answers[idx]})):missed);
+    key=`<div class="card"><h2>${mode==="mock"?"Answer key":"What you missed"}</h2>${rows.map(({q,got})=>{
+      const ok=got===q.answer;
+      return `<div class="keyrow"><div><span class="tag">${q.id}</span><span class="tag">D${q.domain}</span> ${ok?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} your answer: ${got==null?'<i>none</i>':LETTERS[got]} · correct: <b>${LETTERS[q.answer]}</b></div>
+      <div style="margin:6px 0 0">${inlineMd(q.stem)}</div>
+      <div style="margin:6px 0 0">${inlineMd(q.explanation)}</div><div class="ref">${esc(q.ref||"")}</div></div>`;
+    }).join("")}</div>`;
+  }
+  hdrinfo.textContent="";
+  app.innerHTML=`<div class="card">
+    <h2>${mode==="mock"?"Mock Exam":"Practice"} result</h2>
+    <p style="font-size:26px;margin:6px 0"><b>${correct}/${set.length}</b> · ${Math.round(pct*100)}% <span class="pill ${pass?'':'fail'}">${pass?'PASS':'FAIL'}</span></p>
+    <p class="muted">${mode==="mock"?`Estimated scaled score ~${scaled} (est.). `:''}Pass bar = 720/1000 (~72%).</p>
+    <h3 style="margin-top:16px">By domain</h3><div class="grid2">${domRows}</div>
+    <div class="navbar" style="margin-top:18px"><button class="btn primary" id="again">Again</button><button class="btn" id="hm">Home</button></div>
+  </div>${key}`;
+  document.getElementById("again").onclick=state.mode==="mock"?()=>startMock():practiceSetup;
+  document.getElementById("hm").onclick=home;
+}
+
+/* ---------- progress (localStorage) ---------- */
+const LS="ccaf-progress-v1";
+function loadHist(){try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}}
+function saveResult(r){try{const h=loadHist();h.push(r);localStorage.setItem(LS,JSON.stringify(h.slice(-100)));}catch(e){}}
+function stats(){
+  const h=loadHist();
+  if(!h.length){app.innerHTML=`<div class="card"><h2>My Progress</h2><p class="muted">No attempts yet. Your scores will be saved in this browser.</p><button class="btn" onclick="home()">Home</button></div>`;return;}
+  const weak={};h.forEach(r=>(r.weak||[]).forEach(d=>weak[d]=(weak[d]||0)+1));
+  const rows=h.slice().reverse().slice(0,20).map(r=>`<div class="keyrow"><b>${r.mode}</b> · ${r.score}/${r.total} (${Math.round(r.pct*100)}%) <span class="pill ${r.pct>=PASS?'':'fail'}" style="font-size:11px">${r.pct>=PASS?'PASS':'FAIL'}</span><span class="muted" style="font-size:12px"> · ${new Date(r.ts).toLocaleString()}</span></div>`).join("");
+  const weakStr=Object.entries(weak).sort((a,b)=>b[1]-a[1]).map(([d,n])=>`D${d} ${DOMAIN_NAMES[d]} (${n}×)`).join(", ")||"none";
+  app.innerHTML=`<div class="card"><h2>My Progress</h2>
+    <p><b>Attempts:</b> ${h.length} · <b>Recurring weak domains:</b> ${weakStr}</p>
+    <div class="navbar"><button class="btn sm" id="clr">Clear history</button><span class="sp"></span><button class="btn" onclick="home()">Home</button></div>
+    </div><div class="card"><h3>Recent attempts</h3>${rows}</div>`;
+  document.getElementById("clr").onclick=()=>{if(confirm("Clear saved progress?")){localStorage.removeItem(LS);stats();}};
+}
+
+/* ---------- quick reference ---------- */
+function mdToHtml(md){
+  const lines=md.split("\n");let html="";let i=0;
+  while(i<lines.length){
+    let l=lines[i];
+    if(/^\|(.+)\|\s*$/.test(l)&&/^\|[\s:\-|]+\|\s*$/.test(lines[i+1]||"")){ // table
+      const head=l.split("|").slice(1,-1).map(c=>c.trim());
+      i+=2;const body=[];
+      while(i<lines.length&&/^\|(.+)\|\s*$/.test(lines[i])){body.push(lines[i].split("|").slice(1,-1).map(c=>c.trim()));i++;}
+      html+=`<table><thead><tr>${head.map(h=>`<th>${inlineMd(h)}</th>`).join("")}</tr></thead><tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${inlineMd(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      continue;
+    }
+    const h=l.match(/^(#{1,4})\s+(.*)/);
+    if(h){html+=`<h${h[1].length}>${inlineMd(h[2])}</h${h[1].length}>`;i++;continue;}
+    if(/^\s*[-*]\s+/.test(l)){let items=[];while(i<lines.length&&/^\s*[-*]\s+/.test(lines[i])){items.push(lines[i].replace(/^\s*[-*]\s+/,""));i++;}html+=`<ul>${items.map(x=>`<li>${inlineMd(x)}</li>`).join("")}</ul>`;continue;}
+    if(/^---+\s*$/.test(l)){html+="<hr>";i++;continue;}
+    if(l.trim()==="")  {html+="";i++;continue;}
+    html+=`<p>${inlineMd(l)}</p>`;i++;
+  }
+  return html;
+}
+function reference(){
+  app.innerHTML=`<div class="card"><div class="tabs"><button class="btn sm primary" id="tCheat">Cheat-sheet</button><button class="btn sm" id="tConf">Confusable pairs</button><span class="sp"></span><button class="btn sm" onclick="home()">Home</button></div><div id="refbody"></div></div>`;
+  const body=document.getElementById("refbody");
+  const show=(which)=>{body.innerHTML=mdToHtml(which==="cheat"?CHEATSHEET:CONFUSABLE);
+    document.getElementById("tCheat").classList.toggle("primary",which==="cheat");
+    document.getElementById("tConf").classList.toggle("primary",which!=="cheat");};
+  document.getElementById("tCheat").onclick=()=>show("cheat");
+  document.getElementById("tConf").onclick=()=>show("conf");
+  show("cheat");
+}
+
+/* ---------- boot ---------- */
+document.getElementById("homeBtn").onclick=home;
+document.getElementById("themeBtn").onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";};
+document.addEventListener("keydown",e=>{
+  if(!state||state.done)return;const q=state.set&&state.set[state.i];
+  if(q&&["a","b","c","d"].includes(e.key.toLowerCase())){const idx="abcd".indexOf(e.key.toLowerCase());
+    if(!(state.mode==="practice"&&state.answers[state.i]!==null))choose(idx);}
+  if(e.key==="Enter"){const n=document.getElementById("next")||document.getElementById("finish")||document.getElementById("submit");if(n)n.click();}
+});
+home();
+</script>
+</body>
+</html>
