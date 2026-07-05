@@ -2,7 +2,7 @@
 
 A research-backed study guide for the **Claude Certified Architect – Foundations** certification, compiled from the official exam guide (v0.2, June 2026) cross-referenced against current Anthropic documentation (`platform.claude.com`, `code.claude.com`) as of July 2026.
 
-> **⚠️ Provenance & disclaimer.** This is an **unofficial, community study aid** — not affiliated with or endorsed by Anthropic. The domain notes and the 263-question bank (`question-bank/master.md`) are **GenAI-generated** and checked for structure, answer balance, and topic/scenario coverage, but **not reviewed by a subject-matter expert**. Use them for **calibration and practice**, and verify anything that matters against Anthropic's official CCA-F material and live docs. The bank's schema invariants are enforced by `scripts/validate-bank.py` (run it before committing changes to the bank or the study files).
+> **⚠️ Provenance & disclaimer.** This is an **unofficial, community study aid** — not affiliated with or endorsed by Anthropic. The domain notes and the 263-question bank (`question-bank/master.json`) are **GenAI-generated** and checked for structure, answer balance, and topic/scenario coverage, but **not reviewed by a subject-matter expert**. Use them for **calibration and practice**, and verify anything that matters against Anthropic's official CCA-F material and live docs. The bank's schema invariants are enforced by `scripts/validate-bank.py` (run it before committing changes to the bank or the study files).
 
 ## Exam at a glance
 
@@ -86,7 +86,7 @@ Notes:
 - **Mock Exam** — 60 questions, domain-weighted across all 6 scenarios, 120-min timer, scored against the 720 bar with a full answer key.
 - **Quick Reference** — the cheat-sheet and confusable-pairs, browsable.
 
-Progress is saved in your browser (`localStorage`). It's generated from the bank by `python3 scripts/build-webapp.py`; `scripts/validate-bank.py` verifies the embedded copy stays in sync with `question-bank/master.md`. (tutor/simulate aren't in the webapp — they need an LLM at runtime; use the Claude Code / Kiro / Codex surfaces for those.)
+Progress is saved in your browser (`localStorage`). It's generated from the bank by `python3 scripts/build-webapp.py`; `scripts/validate-bank.py` verifies the embedded copy stays in sync with `question-bank/master.json`. (tutor/simulate aren't in the webapp — they need an LLM at runtime; use the Claude Code / Kiro / Codex surfaces for those.)
 
 ## How to use this guide
 

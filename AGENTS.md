@@ -9,7 +9,7 @@ This is a study package for the **Claude Certified Architect – Foundations** c
 - `exam-strategy.md` — cross-cutting "how to pick the right answer" heuristics, the tested distractor archetypes, and the in-scope/out-of-scope boundary.
 - `cheatsheet.md` — one-page rapid-recall card condensing every exam-critical fact, domain by domain.
 - `confusable-pairs.md` — the near-identical concept pairs the exam uses as distractors, each with a "pick X vs Y" rule.
-- `question-bank/master.md` — a 263-question validated MCQ bank (JSON content; `.md` extension so the AIM skill can bundle it). Every item has: `id`, `domain` (+ `domainName`), `scenario`, `difficulty`, `concept` and `cluster` tags, `stem`, four `options`, the correct `answer` index, an `explanation`, per-option `distractorRationale`, and a `ref`. **The practice and mock-exam modes draw from this verbatim** (grade via `answer`/`explanation`/`distractorRationale`; filter by `domain`/`scenario`/`difficulty`/`concept`; draw at most one per `cluster`).
+- `question-bank/master.json` — a 263-question validated MCQ bank (JSON). Every item has: `id`, `domain` (+ `domainName`), `scenario`, `difficulty`, `concept` and `cluster` tags, `stem`, four `options`, the correct `answer` index, an `explanation`, per-option `distractorRationale`, and a `ref`. **The practice and mock-exam modes draw from this verbatim** (grade via `answer`/`explanation`/`distractorRationale`; filter by `domain`/`scenario`/`difficulty`/`concept`; draw at most one per `cluster`).
 
 ## How to study interactively
 
@@ -17,7 +17,7 @@ This workspace ships the same four study tools in two tool-specific formats. **U
 
 - **Claude Code:** custom skills in `.claude/skills/`. Say *"I want to learn Domain 1"* (or `/tutor 1`) to be taught; *"I want to practice"* (or `/practice`) for a short graded drill; *"full mock exam"* (or `/mock-exam`) for the full timed simulation; *"scenario deep-dive"* (or `/simulate 1`) for a guided design exercise.
 - **Kiro:** manual steering files in `.kiro/steering/`. Reference `#tutor` to be taught; `#practice` for a drill; `#mock-exam` for the full simulation; `#simulate` for a design exercise. Same behaviour.
-- **Codex / other `AGENTS.md`-based agents:** no slash commands — invoke by instruction, e.g. *"Act as the cert tutor per AGENTS.md — teach Domain 1,"* *"run a practice drill,"* *"give me a full mock exam,"* or *"walk me through a scenario design exercise."* The agent follows the instructions below, reading the domain files (tutor/simulate) and `question-bank/master.md` (practice/mock) directly.
+- **Codex / other `AGENTS.md`-based agents:** no slash commands — invoke by instruction, e.g. *"Act as the cert tutor per AGENTS.md — teach Domain 1,"* *"run a practice drill,"* *"give me a full mock exam,"* or *"walk me through a scenario design exercise."* The agent follows the instructions below, reading the domain files (tutor/simulate) and `question-bank/master.json` (practice/mock) directly.
 
 All four behave identically across editors:
 - **tutor** — teaches one section at a time from the domain files, asks 1–2 check questions, waits for your answer, grades it, and won't advance until you understand. Ends a domain with a short scored quiz. "test me" runs a 10-question diagnostic + weakness report.
@@ -27,7 +27,7 @@ All four behave identically across editors:
 
 ## Instructions for any agent teaching/testing from this workspace
 
-- **Teach from the domain files; draw practice/mock questions from the bank.** For **tutor** and **simulate**, teach from the `domain-*.md` files (plus `exam-strategy.md` and `confusable-pairs.md`) — read them, don't rely on memory. For **practice** and **mock-exam**, present questions **verbatim** from `question-bank/master.md` (do NOT generate or reword) and grade via each item's `answer` / `explanation` / `distractorRationale`; filter by `domain`/`scenario`/`difficulty`/`concept` and draw at most one question per `cluster` in a session. Flag anything drawn from outside these files as unverified.
+- **Teach from the domain files; draw practice/mock questions from the bank.** For **tutor** and **simulate**, teach from the `domain-*.md` files (plus `exam-strategy.md` and `confusable-pairs.md`) — read them, don't rely on memory. For **practice** and **mock-exam**, present questions **verbatim** from `question-bank/master.json` (do NOT generate or reword) and grade via each item's `answer` / `explanation` / `distractorRationale`; filter by `domain`/`scenario`/`difficulty`/`concept` and draw at most one question per `cluster` in a session. Flag anything drawn from outside these files as unverified.
 - **One item per turn:** teach/ask a single section or question, then STOP and wait for the user. Never dump a whole domain or multiple questions at once.
 - Build multiple-choice distractors from the archetypes in `exam-strategy.md`.
 - Cite the section/task-statement number and any sample question (Q1, Q7, …).

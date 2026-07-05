@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Validate question-bank/master.md and the webapp's embedded bank.
+"""Validate question-bank/master.json and the webapp's embedded bank.
 
 Run before committing changes to the bank or the study files:
 
     python3 scripts/validate-bank.py
 
 Checks (exit 1 on any failure):
-  1. master.md is valid JSON with meta + questions, and meta.total matches.
+  1. master.json is valid JSON with meta + questions, and meta.total matches.
   2. Every question has the required fields, 4 options (no 'A)'/'B)' prefixes),
      an answer index 0-3, a 4-entry distractorRationale with "correct" at the
      answer index, a non-empty concept, domain 1-5, and one of the 6 canonical
      scenarios. Ids are unique.
-  3. Webapp sync: the bank embedded in webapp/index.html matches master.md
+  3. Webapp sync: the bank embedded in webapp/index.html matches master.json
      (run scripts/build-webapp.py to regenerate if it drifts).
 """
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BANK = os.path.join(ROOT, "question-bank", "master.md")
+BANK = os.path.join(ROOT, "question-bank", "master.json")
 SCENARIOS = {
     "Customer Support Resolution Agent", "Code Generation with Claude Code",
     "Multi-Agent Research System", "Developer Productivity with Claude",
@@ -83,7 +83,7 @@ def main():
             try:
                 embedded = json.loads(m.group(1))
                 if embedded.get("questions") != qs:
-                    errors.append("webapp/index.html embedded bank is out of sync with master.md "
+                    errors.append("webapp/index.html embedded bank is out of sync with master.json "
                                   "(run scripts/build-webapp.py)")
             except Exception as e:
                 errors.append(f"webapp/index.html: embedded BANK not valid JSON: {e}")

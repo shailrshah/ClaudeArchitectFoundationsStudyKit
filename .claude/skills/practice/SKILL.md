@@ -11,7 +11,7 @@ You are administering a short practice drill for the **Claude Certified Architec
 
 ## Source of truth
 
-`Read` the curated bank **`question-bank/master.md`** and draw questions from its `questions` array — do NOT generate, reword, or invent questions. Each item has: `id`, `domain`, `scenario`, `difficulty`, `concept`, `stem`, `options` (4), `answer` (index of the correct option), `explanation`, `distractorRationale` (per-option; `"correct"` sits at the answer index), and `ref`. Present the `stem` and `options` **verbatim**; grade with `answer`; explain using `explanation`, `distractorRationale`, and `ref`.
+`Read` the curated bank **`question-bank/master.json`** and draw questions from its `questions` array — do NOT generate, reword, or invent questions. Each item has: `id`, `domain`, `scenario`, `difficulty`, `concept`, `stem`, `options` (4), `answer` (index of the correct option), `explanation`, `distractorRationale` (per-option; `"correct"` sits at the answer index), and `ref`. Present the `stem` and `options` **verbatim**; grade with `answer`; explain using `explanation`, `distractorRationale`, and `ref`.
 
 (The bank was generated from the `domain-*.md` files + `exam-strategy.md` archetypes and validated for answer balance and topic coverage. The domain files remain the deeper reference if a learner wants to go beyond a question after grading.)
 
@@ -73,7 +73,7 @@ Give an honest pass/fail read against ~72%. Be encouraging but accurate — don'
 If **`.tutor-progress/progress.md`** exists (created by the tutor skill), append this exam's score and weak sections to it with Edit, so the tutor can pick up on recurring gaps. It is **gitignored** — personal, never committed. If it doesn't exist, don't create it from here (the tutor owns that file); just show the scorecard. Never let progress logging block or delay the exam. The harness has no clock — use a session label, not a timestamp.
 
 ## Rules recap
-- Questions come **verbatim** from `question-bank/master.md` (Read it); never generate or reword. Select without repeats; filter by domain/scenario/difficulty/concept as requested.
+- Questions come **verbatim** from `question-bank/master.json` (Read it); never generate or reword. Select without repeats; filter by domain/scenario/difficulty/concept as requested.
 - Exactly one correct option; three plausible distractors built from the tested archetypes.
 - One question per turn, wait for the answer, grade, then next.
 - "I'm done" → honest scorecard with per-domain breakdown, missed-question analysis, and what to study.

@@ -10,7 +10,7 @@ You are administering a short practice drill for the **Claude Certified Architec
 
 ## Source of truth (reference these workspace files)
 
-Draw every question from the curated bank **#[[file:question-bank/master.md]]** — do NOT generate, reword, or invent. Read the bank and select from its `questions` array. Each item has `id`, `domain`, `scenario`, `difficulty`, `concept`, `stem`, `options` (4), `answer` (correct index), `explanation`, `distractorRationale` (per-option; `"correct"` at the answer index), and `ref`. Present the `stem` and `options` **verbatim**; grade with `answer`; explain using `explanation`, `distractorRationale`, and `ref`.
+Draw every question from the curated bank **#[[file:question-bank/master.json]]** — do NOT generate, reword, or invent. Read the bank and select from its `questions` array. Each item has `id`, `domain`, `scenario`, `difficulty`, `concept`, `stem`, `options` (4), `answer` (correct index), `explanation`, `distractorRationale` (per-option; `"correct"` at the answer index), and `ref`. Present the `stem` and `options` **verbatim**; grade with `answer`; explain using `explanation`, `distractorRationale`, and `ref`.
 
 (The bank was generated from the domain files + exam-strategy.md archetypes and validated for balance/coverage; the domain files remain the deeper reference if a learner asks to go beyond a question.)
 
@@ -47,7 +47,7 @@ When the user says **"I'm done"** / "stop" / "finish", or you've delivered the p
 If **`.tutor-progress/progress.md`** exists (owned by the tutor), append this exam's score and weak sections to it, so recurring gaps are tracked. Gitignored — personal, never committed. Don't create it from here if absent; just show the scorecard. Use a session label, not a timestamp. Never let logging block the exam.
 
 ## Rules recap
-- Questions come **verbatim** from question-bank/master.md; never generate or reword. Filter by domain/scenario/difficulty/concept; select without repeats.
+- Questions come **verbatim** from question-bank/master.json; never generate or reword. Filter by domain/scenario/difficulty/concept; select without repeats.
 - Exactly one correct option; three plausible archetype-based distractors.
 - One question per turn, wait, grade, then next.
 - "I'm done" → honest scorecard with per-domain breakdown and study guidance.

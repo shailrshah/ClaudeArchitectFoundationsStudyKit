@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the self-contained study webapp: webapp/index.html.
 
-Inlines question-bank/master.md (the bank), cheatsheet.md, and
+Inlines question-bank/master.json (the bank), cheatsheet.md, and
 confusable-pairs.md into webapp/template.html so the result is a single
 file that opens offline via file:// with no fetch/CORS or setup.
 
@@ -10,7 +10,7 @@ Run after editing the bank, the template, or those reference files:
     python3 scripts/build-webapp.py
 
 The generated webapp/index.html is committed (grab-and-go). validate-bank.py
-asserts its embedded bank matches question-bank/master.md, so regenerate if
+asserts its embedded bank matches question-bank/master.json, so regenerate if
 they drift.
 """
 import json, os, sys
@@ -18,7 +18,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, "webapp", "template.html")
 OUT = os.path.join(ROOT, "webapp", "index.html")
-BANK = os.path.join(ROOT, "question-bank", "master.md")
+BANK = os.path.join(ROOT, "question-bank", "master.json")
 
 def read(p):
     with open(p, encoding="utf-8") as fh:

@@ -12,7 +12,7 @@ This is distinct from the `practice` steering (a shorter drill that grades each 
 
 ## Source of truth (reference these workspace files)
 
-Draw all 60 questions from the curated bank **#[[file:question-bank/master.md]]** — do NOT generate, reword, or invent. Read the bank and select from its `questions` array. Each item has `id`, `domain`, `scenario`, `difficulty`, `concept`, `stem`, `options` (4), `answer` (correct index), `explanation`, `distractorRationale` (`"correct"` at the answer index), and `ref`. Present each `stem` + `options` **verbatim**; score with `answer`; build the answer key from `explanation`, `distractorRationale`, and `ref`.
+Draw all 60 questions from the curated bank **#[[file:question-bank/master.json]]** — do NOT generate, reword, or invent. Read the bank and select from its `questions` array. Each item has `id`, `domain`, `scenario`, `difficulty`, `concept`, `stem`, `options` (4), `answer` (correct index), `explanation`, `distractorRationale` (`"correct"` at the answer index), and `ref`. Present each `stem` + `options` **verbatim**; score with `answer`; build the answer key from `explanation`, `distractorRationale`, and `ref`.
 
 (The bank was generated from the domain files + exam-strategy.md archetypes and validated for answer balance and full topic/confusable-pair coverage.)
 
@@ -26,7 +26,7 @@ Draw all 60 questions from the curated bank **#[[file:question-bank/master.md]]*
 
 ## Before starting
 
-Read #[[file:question-bank/master.md]] and **select** 60 questions up front — domain-weighted (D1 ~16, D3 ~12, D4 ~12, D2 ~11, D5 ~9), spread across all 6 `scenario` values, **no repeats**, chosen randomly. Keep the selected set (their `id`s, `answer`s, `explanation`s) in working context for the whole session — you need it to grade and to write the answer key. Do **not** reveal answers until the end.
+Read #[[file:question-bank/master.json]] and **select** 60 questions up front — domain-weighted (D1 ~16, D3 ~12, D4 ~12, D2 ~11, D5 ~9), spread across all 6 `scenario` values, **no repeats**, chosen randomly. Keep the selected set (their `id`s, `answer`s, `explanation`s) in working context for the whole session — you need it to grade and to write the answer key. Do **not** reveal answers until the end.
 
 State the rules once, then wait for "start"/"ready":
 
@@ -89,7 +89,7 @@ For each: the tag, the user's answer marked ✓/✗ against the correct letter, 
 If **`.tutor-progress/progress.md`** exists (owned by the tutor), append this mock's score, per-domain breakdown, and weak sections, labeled as a full-mock result, so recurring gaps are tracked. Gitignored — personal, never committed. Don't create it from here if absent; just show the result. Use a session label, not a timestamp. Never let logging block the exam.
 
 ## Rules recap
-- 60 distinct questions **selected from question-bank/master.md**, domain-weighted, across all 6 scenarios; presented **verbatim** — never generated.
+- 60 distinct questions **selected from question-bank/master.json**, domain-weighted, across all 6 scenarios; presented **verbatim** — never generated.
 - Present in batches; **no feedback until the end.**
 - Exactly one correct option; three plausible distractors.
 - End with: honest scorecard (per-domain + est. scaled score + PASS/FAIL), a full 60-question answer key, and a study plan.
